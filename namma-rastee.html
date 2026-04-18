@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Namma Rastee – ನಮ್ಮ ರಸ್ತೆ</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --red:       #E8272A;
+  --red-light: #FFEAEA;
+  --red-mid:   #FFCDCD;
+  --orange:    #F97316;
+  --orange-lt: #FFF0E6;
+  --yellow:    #FBBF24;
+  --green:     #16A34A;
+  --green-lt:  #DCFCE7;
+  --bg:        #F6F5F3;
+  --white:     #FFFFFF;
+  --black:     #111111;
+  --gray-1:    #1C1C1E;
+  --gray-2:    #3A3A3C;
+  --gray-3:    #636366;
+  --gray-4:    #AEAEB2;
+  --gray-5:    #E5E5EA;
+  --gray-6:    #F2F2F7;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--gray-1);
+  min-height: 100vh;
+  /* Mobile container */
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Desktop wrapper illusion */
+@media (min-width: 500px) {
+  body { box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 20px 60px rgba(0,0,0,0.15); min-height: 100vh; }
+  html { background: #DDDBD8; }
+}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.header {
+  background: var(--white);
+  padding: 14px 18px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--gray-5);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  background: var(--red);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans Kannada', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  line-height: 1.1;
+}
+
+.logo-text .en {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gray-1);
+  letter-spacing: -0.3px;
+}
+
+.logo-text .en span { color: var(--red); }
+
+.logo-text .kn {
+  font-family: 'Noto Sans Kannada', sans-serif;
+  font-size: 11px;
+  color: var(--gray-3);
+  font-weight: 400;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.version-tag {
+  font-size: 11px;
+  color: var(--gray-4);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--gray-6);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  position: relative;
+  transition: background 0.15s;
+}
+
+.social-btn:hover { background: var(--gray-5); }
+
+.social-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  min-width: 210px;
+  overflow: hidden;
+  z-index: 200;
+  border: 1px solid var(--gray-5);
+}
+
+.social-dropdown.open { display: block; animation: dropIn 0.15s ease-out; }
+
+@keyframes dropIn {
+  from { opacity:0; transform: translateY(-6px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.social-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  text-decoration: none;
+  color: var(--gray-1);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--gray-6);
+}
+
+.social-dropdown a:last-child { border-bottom: none; }
+.social-dropdown a:hover { background: var(--gray-6); }
+
+.social-dropdown a .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   SUBSCRIBE BANNER
+───────────────────────────────────────── */
+.subscribe-banner {
+  background: #FFF8F0;
+  border-bottom: 1px solid #FFE4C4;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.subscribe-banner .mail-icon { font-size: 15px; flex-shrink: 0; }
+.subscribe-banner .sub-text { flex: 1; }
+.subscribe-banner .sub-text strong { color: var(--orange); }
+.subscribe-banner .sub-text span { color: var(--gray-3); font-weight: 400; }
+.subscribe-banner .close-x { 
+  color: var(--gray-4); 
+  font-size: 16px; 
+  cursor: pointer; 
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   FILTER BAR
+───────────────────────────────────────── */
+.filter-bar {
+  background: var(--white);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--gray-5);
+  position: sticky;
+  top: 65px;
+  z-index: 90;
+}
+
+.filter-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1.5px solid var(--gray-5);
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.filter-pill:hover { border-color: var(--gray-4); }
+.filter-pill.active { background: var(--red); border-color: var(--red); color: white; }
+
+.filter-pill .chevron { font-size: 10px; }
+
+.view-toggle {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+  background: var(--gray-6);
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.view-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--gray-3);
+  transition: all 0.15s;
+}
+
+.view-btn.active {
+  background: var(--white);
+  color: var(--gray-1);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─────────────────────────────────────────
+   STATS CHIP
+───────────────────────────────────────── */
+.stats-chip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.stats-chip .active-count { color: var(--red); }
+.stats-chip .divider { width: 1px; height: 18px; background: var(--gray-5); }
+.stats-chip .reports-count { color: var(--orange); }
+.stats-chip .label { color: var(--gray-4); font-size: 12px; font-weight: 400; }
+
+/* ─────────────────────────────────────────
+   MAP VIEW
+───────────────────────────────────────── */
+.map-view {
+  position: relative;
+  height: calc(100vh - 130px);
+  background: #EAE8E4;
+  overflow: hidden;
+}
+
+.map-view.hidden { display: none; }
+
+/* Simulated road map background */
+.map-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Outer Ring Road - circle */
+    radial-gradient(ellipse 68% 62% at 50% 48%, transparent 57%, rgba(200,195,185,0.5) 57.5%, rgba(200,195,185,0.5) 59%, transparent 59.5%),
+    /* Main roads - horizontal */
+    linear-gradient(180deg, transparent 28%, rgba(210,205,195,0.6) 28%, rgba(210,205,195,0.6) 29.5%, transparent 29.5%),
+    linear-gradient(180deg, transparent 48%, rgba(210,205,195,0.6) 48%, rgba(210,205,195,0.6) 49.5%, transparent 49.5%),
+    linear-gradient(180deg, transparent 68%, rgba(210,205,195,0.6) 68%, rgba(210,205,195,0.6) 69.5%, transparent 69.5%),
+    /* Main roads - vertical */
+    linear-gradient(90deg, transparent 30%, rgba(210,205,195,0.6) 30%, rgba(210,205,195,0.6) 31.5%, transparent 31.5%),
+    linear-gradient(90deg, transparent 52%, rgba(210,205,195,0.6) 52%, rgba(210,205,195,0.6) 53.5%, transparent 53.5%),
+    linear-gradient(90deg, transparent 72%, rgba(210,205,195,0.6) 72%, rgba(210,205,195,0.6) 73.5%, transparent 73.5%),
+    /* Diagonal roads */
+    linear-gradient(135deg, transparent 35%, rgba(200,195,185,0.3) 35%, rgba(200,195,185,0.3) 36%, transparent 36%),
+    linear-gradient(45deg, transparent 55%, rgba(200,195,185,0.3) 55%, rgba(200,195,185,0.3) 56%, transparent 56%),
+    /* Base */
+    #E8E4DF;
+}
+
+/* Area labels */
+.map-area-label {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(80,70,60,0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Cluster bubbles */
+.cluster {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  border: 2.5px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  transition: transform 0.15s;
+  transform: translate(-50%, -50%);
+}
+
+.cluster:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+.cluster-xl { width: 60px; height: 60px; font-size: 18px; }
+.cluster-lg { width: 48px; height: 48px; font-size: 15px; }
+.cluster-md { width: 38px; height: 38px; font-size: 13px; }
+.cluster-sm { width: 28px; height: 28px; font-size: 11px; }
+.cluster-xs { width: 18px; height: 18px; font-size: 9px; }
+
+.cluster-critical { background: #8B1A1A; }
+.cluster-high     { background: #C0392B; }
+.cluster-med      { background: var(--orange); }
+.cluster-low      { background: var(--red); opacity:0.75; }
+
+/* Single dot */
+.dot-marker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+/* Map controls */
+.map-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 50;
+}
+
+.map-ctrl-btn {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-2);
+  transition: background 0.1s;
+}
+
+.map-ctrl-btn:hover { background: var(--gray-6); }
+
+/* ─────────────────────────────────────────
+   LIST VIEW
+───────────────────────────────────────── */
+.list-view {
+  display: none;
+  padding: 12px 14px;
+  padding-bottom: 100px;
+  overflow-y: auto;
+  max-height: calc(100vh - 130px);
+}
+
+.list-view.visible { display: block; }
+
+.list-section-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-3);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 8px 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.report-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-5);
+  transition: box-shadow 0.15s, transform 0.15s;
+  cursor: pointer;
+}
+
+.report-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.report-item.critical { border-left: 4px solid var(--red); }
+.report-item.moderate { border-left: 4px solid var(--orange); }
+.report-item.low      { border-left: 4px solid var(--yellow); }
+
+.report-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: var(--gray-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.report-photo-placeholder {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #f0ede8 0%, #e8e4df 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.report-photo-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 12px,
+    rgba(0,0,0,0.02) 12px, rgba(0,0,0,0.02) 24px
+  );
+}
+
+.severity-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.severity-critical { background: var(--red); color: white; }
+.severity-moderate { background: var(--orange); color: white; }
+.severity-low      { background: var(--yellow); color: var(--gray-1); }
+
+.status-label {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-open         { background: rgba(0,0,0,0.55); color: white; }
+.status-acknowledged { background: rgba(251,191,36,0.9); color: #5A3E00; }
+.status-fixed        { background: rgba(22,163,74,0.9); color: white; }
+
+.report-body { padding: 12px 14px; }
+
+.report-location {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-1);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.report-location .pin { color: var(--red); font-size: 13px; margin-top: 2px; flex-shrink: 0; }
+
+.report-area {
+  font-size: 12px;
+  color: var(--gray-3);
+  font-weight: 500;
+  margin-bottom: 8px;
+  padding-left: 18px;
+}
+
+.report-desc {
+  font-size: 13px;
+  color: var(--gray-2);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.report-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--gray-6);
+}
+
+.report-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--gray-4);
+}
+
+.report-actions { display: flex; gap: 6px; }
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--gray-6);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-2);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+
+.action-btn:hover { background: var(--gray-5); }
+
+.action-btn.upvoted {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.upvote-count { font-weight: 700; }
+
+/* ─────────────────────────────────────────
+   BOTTOM CTA
+───────────────────────────────────────── */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  padding: 12px 16px;
+  background: linear-gradient(transparent, rgba(246,245,243,0.95) 30%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 100;
+}
+
+.report-cta-btn {
+  flex: 1;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(232,39,42,0.35);
+  transition: all 0.15s;
+  letter-spacing: -0.2px;
+}
+
+.report-cta-btn:hover {
+  background: #C91F22;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(232,39,42,0.45);
+}
+
+.report-cta-btn:active { transform: scale(0.97); }
+
+.stats-mini-btn {
+  width: 56px;
+  height: 56px;
+  background: var(--white);
+  border: 1px solid var(--gray-5);
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.stats-mini-btn .num {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gray-1);
+  line-height: 1;
+}
+
+.stats-mini-btn .lbl {
+  font-size: 9px;
+  color: var(--gray-4);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ─────────────────────────────────────────
+   REPORT MODAL
+───────────────────────────────────────── */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 300;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay.open { display: flex; }
+
+.sheet {
+  background: var(--white);
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 430px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s cubic-bezier(0.32,0.72,0,1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--gray-5);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.sheet-header {
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--gray-5);
+}
+
+.sheet-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-1);
+}
+
+.sheet-close {
+  width: 30px;
+  height: 30px;
+  background: var(--gray-6);
+  border: none;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-3);
+}
+
+.sheet-body { padding: 20px; padding-bottom: 36px; }
+
+/* Form elements */
+.form-group { margin-bottom: 18px; }
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-3);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-label .req { color: var(--red); margin-left: 2px; }
+
+.form-input {
+  width: 100%;
+  background: var(--gray-6);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--gray-1);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  appearance: none;
+}
+
+.form-input:focus {
+  border-color: var(--red);
+  background: var(--white);
+}
+
+.form-input::placeholder { color: var(--gray-4); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Photo upload */
+.photo-upload {
+  border: 2px dashed var(--gray-5);
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--gray-6);
+}
+
+.photo-upload:hover {
+  border-color: var(--red);
+  background: var(--red-light);
+}
+
+.photo-upload .upload-icon { font-size: 32px; margin-bottom: 8px; }
+.photo-upload .upload-text { font-size: 14px; font-weight: 600; color: var(--gray-2); margin-bottom: 3px; }
+.photo-upload .upload-sub  { font-size: 12px; color: var(--gray-4); }
+
+.photo-previews {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.photo-thumb {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid var(--gray-5);
+}
+
+/* Severity selector */
+.severity-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sev-option {
+  border: 2px solid var(--gray-5);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--white);
+}
+
+.sev-option .sev-icon { font-size: 22px; margin-bottom: 6px; }
+
+.sev-option .sev-name {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.sev-option .sev-sub { font-size: 10px; color: var(--gray-4); line-height: 1.3; }
+
+.sev-option.sel-critical { border-color: var(--red); background: var(--red-light); }
+.sev-option.sel-critical .sev-name { color: var(--red); }
+.sev-option.sel-moderate { border-color: var(--orange); background: var(--orange-lt); }
+.sev-option.sel-moderate .sev-name { color: var(--orange); }
+.sev-option.sel-low { border-color: var(--yellow); background: #FFFBEB; }
+.sev-option.sel-low .sev-name { color: #B45309; }
+
+/* Submit */
+.submit-btn {
+  width: 100%;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 4px;
+  letter-spacing: -0.2px;
+}
+
+.submit-btn:hover { background: #C91F22; }
+.submit-btn:active { transform: scale(0.98); }
+
+/* ─────────────────────────────────────────
+   STATS SHEET
+───────────────────────────────────────── */
+.stat-row {
+  display: flex;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--gray-6);
+  gap: 12px;
+}
+
+.stat-row:last-child { border-bottom: none; }
+
+.stat-rank {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gray-5);
+  width: 28px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.stat-area { flex: 1; }
+
+.stat-area .name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-1);
+  margin-bottom: 4px;
+}
+
+.stat-area .bar-wrap { height: 5px; background: var(--gray-6); border-radius: 3px; overflow: hidden; }
+.stat-area .bar { height: 100%; background: var(--red); border-radius: 3px; transition: width 0.6s ease-out; }
+
+.stat-count {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gray-2);
+  width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Status summary */
+.status-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.status-card {
+  background: var(--gray-6);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.status-card .num {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.status-card .lbl { font-size: 11px; color: var(--gray-3); font-weight: 500; }
+.status-open-card .num { color: var(--red); }
+.status-ack-card .num  { color: var(--orange); }
+.status-fix-card .num  { color: var(--green); }
+
+/* ─────────────────────────────────────────
+   SUCCESS TOAST
+───────────────────────────────────────── */
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gray-1);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 999;
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.3s ease-out;
+  max-width: 360px;
+  text-align: center;
+}
+
+.toast.show { display: block; }
+
+@keyframes toastIn {
+  from { opacity:0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity:1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ─────────────────────────────────────────
+   DETAIL PANEL
+───────────────────────────────────────── */
+.detail-sheet .report-photo-placeholder {
+  border-radius: 0;
+  height: 220px;
+}
+
+.detail-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.meta-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--gray-6);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-2);
+}
+
+.timeline {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-5);
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.timeline-content .tl-title { font-size: 13px; font-weight: 600; color: var(--gray-1); }
+.timeline-content .tl-date  { font-size: 11px; color: var(--gray-4); margin-top: 2px; }
+
+/* Authorities section */
+.auth-section {
+  background: #FFF8F0;
+  border: 1px solid #FFE4C4;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.auth-section .auth-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.auth-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(249,115,22,0.1);
+  font-size: 13px;
+}
+
+.auth-item:last-child { border-bottom: none; padding-bottom: 0; }
+.auth-item .auth-name { font-weight: 500; color: var(--gray-1); }
+.auth-item .auth-val  { color: var(--orange); font-weight: 600; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HEADER
+═══════════════════════════════════════ -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">ರ</div>
+    <div class="logo-text">
+      <div class="en">Namma <span>Rastee</span></div>
+      <div class="kn">ನಮ್ಮ ರಸ್ತೆ · Bengaluru Road Reports</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="version-tag">v1.0</span>
+    <div style="position:relative">
+      <button class="social-btn" onclick="toggleSocial()" title="Social Links">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+      <div class="social-dropdown" id="social-menu">
+        <a href="#">
+          <span class="icon" style="background:#E8F4FD; font-size:18px">✈️</span>
+          t.me/nammarastee
+        </a>
+        <a href="#">
+          <span class="icon" style="background:#F5F5F5; font-size:18px">𝕏</span>
+          x.com/NammaRastee
+        </a>
+        <a href="#">
+          <span class="icon" style="background:#FCE4EC; font-size:18px">📷</span>
+          instagram.com/nammarastee
+        </a>
+        <a href="#">
+          <span class="icon" style="background:#E8F5E9; font-size:18px">💬</span>
+          WhatsApp Channel
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SUBSCRIBE BANNER -->
+<div class="subscribe-banner" id="sub-banner">
+  <span class="mail-icon">✉️</span>
+  <div class="sub-text">
+    <strong>Subscribe to Namma Rastee Weekly</strong>
+    <span> — every Monday</span>
+  </div>
+  <span class="close-x" onclick="document.getElementById('sub-banner').remove()">×</span>
+</div>
+
+<!-- ══════════════════════════════════════
+     FILTER BAR
+═══════════════════════════════════════ -->
+<div class="filter-bar">
+  <button class="filter-pill active" onclick="openFilterSheet('severity')">
+    All Severity <span class="chevron">▾</span>
+  </button>
+  <button class="filter-pill" onclick="openFilterSheet('status')">
+    All Status <span class="chevron">▾</span>
+  </button>
+  <div class="view-toggle">
+    <button class="view-btn active" id="map-btn" onclick="switchView('map')">Map</button>
+    <button class="view-btn" id="list-btn" onclick="switchView('list')">List</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAP VIEW
+═══════════════════════════════════════ -->
+<div class="map-view" id="map-view">
+  <div class="map-bg"></div>
+
+  <!-- Stats chip -->
+  <div class="stats-chip">
+    <span><span class="active-count">1,396</span> <span class="label">Active</span></span>
+    <div class="divider"></div>
+    <span><span class="reports-count">1,403</span> <span class="label">Reports</span></span>
+  </div>
+
+  <!-- Area labels -->
+  <div class="map-area-label" style="top:10%;left:52%">Yelahanka</div>
+  <div class="map-area-label" style="top:18%;left:26%">Yeshwanthpur</div>
+  <div class="map-area-label" style="top:38%;left:8%">Rajajinagar</div>
+  <div class="map-area-label" style="top:70%;left:14%">Banashankari</div>
+  <div class="map-area-label" style="top:78%;left:52%">Electronic City</div>
+  <div class="map-area-label" style="top:48%;left:75%">Whitefield</div>
+  <div class="map-area-label" style="bottom:24%;right:4%">Sarjapur</div>
+  <div class="map-area-label" style="top:55%;left:42%">BTM Layout</div>
+
+  <!-- Clusters - critical (dark) -->
+  <div class="cluster cluster-xl cluster-critical" style="top:60%;left:50%"  onclick="showAreaDetail('Silk Board Junction', 203)" title="Silk Board – 203 reports">203</div>
+  <div class="cluster cluster-lg cluster-critical" style="top:45%;left:65%"  onclick="showAreaDetail('Marathahalli', 130)"       title="Marathahalli – 130 reports">130</div>
+  <div class="cluster cluster-lg cluster-critical" style="top:32%;left:57%"  onclick="showAreaDetail('Hebbal', 95)"              title="Hebbal – 95 reports">95</div>
+  <div class="cluster cluster-lg cluster-high"     style="top:70%;left:65%"  onclick="showAreaDetail('Electronic City', 116)"    title="Electronic City – 116 reports">116</div>
+  <div class="cluster cluster-lg cluster-high"     style="top:75%;left:80%"  onclick="showAreaDetail('Sarjapur Road', 106)"      title="Sarjapur – 106 reports">106</div>
+  <div class="cluster cluster-md cluster-high"     style="top:38%;left:36%"  onclick="showAreaDetail('Rajajinagar', 71)"         title="Rajajinagar – 71 reports">71</div>
+  <div class="cluster cluster-md cluster-high"     style="top:66%;left:36%"  onclick="showAreaDetail('Banashankari', 59)"        title="Banashankari – 59 reports">59</div>
+  <div class="cluster cluster-md cluster-med"      style="top:54%;left:54%"  onclick="showAreaDetail('BTM Layout', 45)"          title="BTM – 45 reports">45</div>
+  <div class="cluster cluster-md cluster-med"      style="top:48%;left:74%"  onclick="showAreaDetail('Whitefield', 52)"          title="Whitefield – 52 reports">52</div>
+  <div class="cluster cluster-md cluster-critical" style="top:42%;left:49%"  onclick="showAreaDetail('Outer Ring Road', 84)"     title="ORR – 84 reports">84</div>
+  <div class="cluster cluster-sm cluster-med"      style="top:22%;left:44%"  onclick="showAreaDetail('Yelahanka', 36)"           title="Yelahanka – 36 reports">36</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:22%;left:62%"  onclick="showAreaDetail('Hennur', 68)"              title="Hennur – 68 reports">68</div>
+  <div class="cluster cluster-sm cluster-med"      style="top:15%;left:52%"  onclick="showAreaDetail('Bagaluru', 18)"            title="Bagaluru – 18 reports">18</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:78%;left:38%"  onclick="showAreaDetail('JP Nagar', 67)"            title="JP Nagar – 67 reports">67</div>
+  <div class="cluster cluster-sm cluster-med"      style="top:30%;left:24%"  onclick="showAreaDetail('Peenya', 16)"              title="Peenya – 16 reports">16</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:42%;left:15%"  onclick="showAreaDetail('Rajajinagar West', 11)"    title="Rajajinagar W – 11 reports">11</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:58%;left:18%"  onclick="showAreaDetail('Vijayanagar', 7)"          title="Vijayanagar – 7 reports">7</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:67%;left:23%"  onclick="showAreaDetail('Kengeri', 5)"              title="Kengeri – 5 reports">5</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:85%;left:28%"  onclick="showAreaDetail('Kalkere', 15)"             title="Kalkere – 15 reports">15</div>
+  <div class="cluster cluster-xs cluster-low"      style="top:87%;left:38%"  onclick="showAreaDetail('Agara', 5)"                title="Agara – 5 reports">5</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:82%;left:22%"  onclick="showAreaDetail('Kanakapura Rd', 16)"       title="Kanakapura – 16 reports">16</div>
+  <div class="cluster cluster-sm cluster-low"      style="top:83%;left:50%"  onclick="showAreaDetail('Begur', 37)"               title="Begur – 37 reports">37</div>
+  <div class="cluster cluster-xs cluster-low"      style="top:23%;left:72%"  onclick="showAreaDetail('Kannuru', 7)"              title="Kannuru – 7 reports">7</div>
+  <div class="cluster cluster-sm cluster-med"      style="top:50%;left:84%"  onclick="showAreaDetail('Kadugodi', 9)"             title="Kadugodi – 9 reports">9</div>
+  <div class="cluster cluster-xs cluster-med"      style="top:70%;left:85%"  onclick="showAreaDetail('Attibele', 9)"             title="Attibele – 9 reports">9</div>
+  <div class="cluster cluster-xs cluster-low"      style="top:44%;left:4%"   onclick="showAreaDetail('Nagarbhavi', 4)"           title="Nagarbhavi – 4 reports">4</div>
+  <div class="cluster cluster-xs cluster-med"      style="top:52%;left:88%"  onclick="showAreaDetail('Varthur', 2)"              title="Varthur – 2 reports">2</div>
+
+  <!-- Single dot markers -->
+  <div class="dot-marker" style="top:36%;left:55%"></div>
+  <div class="dot-marker" style="top:62%;left:44%"></div>
+  <div class="dot-marker" style="top:25%;left:60%"></div>
+  <div class="dot-marker" style="top:58%;left:70%"></div>
+
+  <!-- Map controls -->
+  <div class="map-controls">
+    <button class="map-ctrl-btn" title="My Location">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </button>
+    <button class="map-ctrl-btn" onclick="zoomIn()">+</button>
+    <button class="map-ctrl-btn" onclick="zoomOut()">−</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LIST VIEW
+═══════════════════════════════════════ -->
+<div class="list-view" id="list-view">
+
+  <div class="list-section-header">
+    <span>Recent Reports · 1,403 total</span>
+    <span style="color:var(--red);font-size:10px">● LIVE</span>
+  </div>
+
+  <!-- Report 1 -->
+  <div class="report-item critical" onclick="showReportDetail(0)">
+    <div class="report-photo-placeholder">
+      🕳️
+      <span class="severity-label severity-critical">Critical</span>
+      <span class="status-label status-open">Open</span>
+    </div>
+    <div class="report-body">
+      <div class="report-location"><span class="pin">📍</span>Silk Board Junction</div>
+      <div class="report-area">BTM Layout · South Bengaluru</div>
+      <div class="report-desc">Massive pothole cluster near flyover access ramp. 6+ potholes, deepest over 30cm. Two-wheeler accident reported here last week. BBMP unresponsive for 3 months.</div>
+      <div class="report-footer">
+        <div class="report-meta"><span>2h ago</span><span>·</span><span>Ramesh K.</span></div>
+        <div class="report-actions">
+          <button class="action-btn" onclick="event.stopPropagation();upvote(this)">▲ <span class="upvote-count">312</span></button>
+          <button class="action-btn" onclick="event.stopPropagation();shareReport()">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report 2 -->
+  <div class="report-item critical" onclick="showReportDetail(1)">
+    <div class="report-photo-placeholder">
+      🚧
+      <span class="severity-label severity-critical">Critical</span>
+      <span class="status-label status-acknowledged">Acknowledged</span>
+    </div>
+    <div class="report-body">
+      <div class="report-location"><span class="pin">📍</span>Marathahalli Bridge</div>
+      <div class="report-area">Outer Ring Road · East Bengaluru</div>
+      <div class="report-desc">20+ potholes in 500m stretch from Marathahalli to Sony World signal. Vehicles swerving dangerously causing daily jams. BBMP has acknowledged the report.</div>
+      <div class="report-footer">
+        <div class="report-meta"><span>5h ago</span><span>·</span><span>Priya S.</span></div>
+        <div class="report-actions">
+          <button class="action-btn upvoted" onclick="event.stopPropagation();upvote(this)">▲ <span class="upvote-count">489</span></button>
+          <button class="action-btn" onclick="event.stopPropagation();shareReport()">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report 3 -->
+  <div class="report-item moderate" onclick="showReportDetail(2)">
+    <div class="report-photo-placeholder">
+      ⚠️
+      <span class="severity-label severity-moderate">Moderate</span>
+      <span class="status-label status-open">Open</span>
+    </div>
+    <div class="report-body">
+      <div class="report-location"><span class="pin">📍</span>Whitefield Main Road</div>
+      <div class="report-area">Near ITPL Gate · East Bengaluru</div>
+      <div class="report-desc">Road caved in near ITPL entrance. Water logging makes potholes invisible during rain. IT employees risk vehicles daily. Needs emergency repair order.</div>
+      <div class="report-footer">
+        <div class="report-meta"><span>1d ago</span><span>·</span><span>Kavitha R.</span></div>
+        <div class="report-actions">
+          <button class="action-btn" onclick="event.stopPropagation();upvote(this)">▲ <span class="upvote-count">278</span></button>
+          <button class="action-btn" onclick="event.stopPropagation();shareReport()">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report 4 -->
+  <div class="report-item critical" onclick="showReportDetail(3)">
+    <div class="report-photo-placeholder">
+      💥
+      <span class="severity-label severity-critical">Critical</span>
+      <span class="status-label status-open">Open</span>
+    </div>
+    <div class="report-body">
+      <div class="report-location"><span class="pin">📍</span>Hebbal Flyover Service Rd</div>
+      <div class="report-area">Near Esteem Mall · North Bengaluru</div>
+      <div class="report-desc">Service road surface patching done in February has already peeled. Several potholes visible, worsening after recent rains. Contractor accountability needed.</div>
+      <div class="report-footer">
+        <div class="report-meta"><span>2d ago</span><span>·</span><span>Suresh M.</span></div>
+        <div class="report-actions">
+          <button class="action-btn" onclick="event.stopPropagation();upvote(this)">▲ <span class="upvote-count">145</span></button>
+          <button class="action-btn" onclick="event.stopPropagation();shareReport()">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report 5 - FIXED -->
+  <div class="report-item low" onclick="showReportDetail(4)">
+    <div class="report-photo-placeholder">
+      ✅
+      <span class="severity-label severity-low">Low</span>
+      <span class="status-label status-fixed">Fixed ✓</span>
+    </div>
+    <div class="report-body">
+      <div class="report-location"><span class="pin">📍</span>Indiranagar 100ft Road</div>
+      <div class="report-area">Near CMH Road · East Bengaluru</div>
+      <div class="report-desc">Multiple potholes reported 3 weeks ago. BBMP ward team fixed the stretch after 847 upvotes and sustained public attention. Road now safe.</div>
+      <div class="report-footer">
+        <div class="report-meta"><span>3d ago</span><span>·</span><span>Anand V.</span></div>
+        <div class="report-actions">
+          <button class="action-btn" onclick="event.stopPropagation();upvote(this)">▲ <span class="upvote-count">847</span></button>
+          <button class="action-btn" onclick="event.stopPropagation();shareReport()">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     BOTTOM BAR
+═══════════════════════════════════════ -->
+<div class="bottom-bar">
+  <button class="report-cta-btn" onclick="openReportSheet()">
+    + Report a Road
+  </button>
+  <button class="stats-mini-btn" onclick="openStatsSheet()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#636366" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="6" width="4" height="15"/><rect x="17" y="2" width="4" height="19"/></svg>
+    <span class="lbl">Stats</span>
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════
+     REPORT SHEET
+═══════════════════════════════════════ -->
+<div class="overlay" id="report-overlay" onclick="closeOverlay('report-overlay', event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">📸 Report a Road</div>
+      <button class="sheet-close" onclick="closeSheet('report-overlay')">✕</button>
+    </div>
+    <div class="sheet-body">
+
+      <!-- Photo upload -->
+      <div class="form-group">
+        <label class="form-label">Photo(s) <span class="req">*</span></label>
+        <div class="photo-upload" onclick="document.getElementById('photo-input').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Tap to upload photo</div>
+          <div class="upload-sub">JPG / PNG · Multiple photos allowed</div>
+          <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="handlePhotos(this)">
+        </div>
+        <div class="photo-previews" id="photo-previews"></div>
+      </div>
+
+      <!-- Location -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Road / Street <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="e.g. Silk Board Junction" id="inp-road">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Area <span class="req">*</span></label>
+          <select class="form-input" id="inp-area">
+            <option value="">Select...</option>
+            <option>Whitefield</option>
+            <option>Marathahalli</option>
+            <option>Silk Board / BTM</option>
+            <option>Hebbal</option>
+            <option>Bannerghatta Road</option>
+            <option>JP Nagar</option>
+            <option>Rajajinagar</option>
+            <option>Yeshwanthpur</option>
+            <option>Koramangala</option>
+            <option>HSR Layout</option>
+            <option>Electronic City</option>
+            <option>Yelahanka</option>
+            <option>Indiranagar</option>
+            <option>Jayanagar</option>
+            <option>Banashankari</option>
+            <option>Outer Ring Road</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nearest Landmark</label>
+        <input type="text" class="form-input" placeholder="e.g. Opposite McDonald's, near ITPL gate">
+      </div>
+
+      <!-- Severity -->
+      <div class="form-group">
+        <label class="form-label">Severity <span class="req">*</span></label>
+        <div class="severity-options">
+          <div class="sev-option" onclick="selectSev('critical',this)" id="sev-critical">
+            <div class="sev-icon">🔴</div>
+            <div class="sev-name">Critical</div>
+            <div class="sev-sub">Accident risk</div>
+          </div>
+          <div class="sev-option" onclick="selectSev('moderate',this)" id="sev-moderate">
+            <div class="sev-icon">🟠</div>
+            <div class="sev-name">Moderate</div>
+            <div class="sev-sub">Vehicle damage</div>
+          </div>
+          <div class="sev-option" onclick="selectSev('low',this)" id="sev-low">
+            <div class="sev-icon">🟡</div>
+            <div class="sev-name">Low</div>
+            <div class="sev-sub">Cracks / wear</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label class="form-label">Description <span class="req">*</span></label>
+        <textarea class="form-input" rows="3" id="inp-desc" style="resize:vertical" placeholder="Describe the damage — depth, count, accidents, how long it's been like this..."></textarea>
+      </div>
+
+      <!-- Contact -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Anonymous">
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="Optional">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--gray-3);font-weight:400">
+          <input type="checkbox" id="consent" style="accent-color:var(--red);margin-top:2px;flex-shrink:0">
+          I confirm this is a genuine road hazard in Bengaluru and consent to the report being publicly visible.
+        </label>
+      </div>
+
+      <button class="submit-btn" onclick="submitReport()">Submit Report →</button>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STATS SHEET
+═══════════════════════════════════════ -->
+<div class="overlay" id="stats-overlay" onclick="closeOverlay('stats-overlay', event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">📊 Area Statistics</div>
+      <button class="sheet-close" onclick="closeSheet('stats-overlay')">✕</button>
+    </div>
+    <div class="sheet-body">
+
+      <div class="status-summary">
+        <div class="status-card status-open-card">
+          <div class="num">1,311</div>
+          <div class="lbl">Open</div>
+        </div>
+        <div class="status-card status-ack-card">
+          <div class="num">49</div>
+          <div class="lbl">Acknowledged</div>
+        </div>
+        <div class="status-card status-fix-card">
+          <div class="num">43</div>
+          <div class="lbl">Fixed ✓</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--gray-3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">
+        Worst Areas by Reports
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-rank">01</div>
+        <div class="stat-area">
+          <div class="name">Silk Board Junction</div>
+          <div class="bar-wrap"><div class="bar" style="width:100%"></div></div>
+        </div>
+        <div class="stat-count">203</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">02</div>
+        <div class="stat-area">
+          <div class="name">Marathahalli</div>
+          <div class="bar-wrap"><div class="bar" style="width:64%"></div></div>
+        </div>
+        <div class="stat-count">130</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">03</div>
+        <div class="stat-area">
+          <div class="name">Electronic City</div>
+          <div class="bar-wrap"><div class="bar" style="width:57%"></div></div>
+        </div>
+        <div class="stat-count">116</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">04</div>
+        <div class="stat-area">
+          <div class="name">Sarjapur Road</div>
+          <div class="bar-wrap"><div class="bar" style="width:52%"></div></div>
+        </div>
+        <div class="stat-count">106</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">05</div>
+        <div class="stat-area">
+          <div class="name">Hebbal Flyover</div>
+          <div class="bar-wrap"><div class="bar" style="width:47%"></div></div>
+        </div>
+        <div class="stat-count">95</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">06</div>
+        <div class="stat-area">
+          <div class="name">Outer Ring Road</div>
+          <div class="bar-wrap"><div class="bar" style="width:41%"></div></div>
+        </div>
+        <div class="stat-count">84</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">07</div>
+        <div class="stat-area">
+          <div class="name">Whitefield</div>
+          <div class="bar-wrap"><div class="bar" style="width:26%"></div></div>
+        </div>
+        <div class="stat-count">52</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-rank">08</div>
+        <div class="stat-area">
+          <div class="name">JP Nagar</div>
+          <div class="bar-wrap"><div class="bar" style="width:33%"></div></div>
+        </div>
+        <div class="stat-count">67</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     REPORT DETAIL SHEET
+═══════════════════════════════════════ -->
+<div class="overlay" id="detail-overlay" onclick="closeOverlay('detail-overlay', event)">
+  <div class="sheet detail-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="detail-title">Report Detail</div>
+      <button class="sheet-close" onclick="closeSheet('detail-overlay')">✕</button>
+    </div>
+    <div class="sheet-body" id="detail-body">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     AREA DETAIL SHEET
+═══════════════════════════════════════ -->
+<div class="overlay" id="area-overlay" onclick="closeOverlay('area-overlay', event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="area-title">Area Reports</div>
+      <button class="sheet-close" onclick="closeSheet('area-overlay')">✕</button>
+    </div>
+    <div class="sheet-body" id="area-body">
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────
+const reports = [
+  {
+    emoji: '🕳️', severity: 'Critical', status: 'Open', color: '#E8272A',
+    road: 'Silk Board Junction', area: 'BTM Layout · South Bengaluru',
+    desc: 'Massive pothole cluster near flyover access ramp. 6+ potholes, deepest over 30cm. Two-wheeler accident reported here last week. BBMP unresponsive for 3 months.',
+    reporter: 'Ramesh K.', time: '2 hours ago', upvotes: 312,
+    timeline: [
+      { dot: '#E8272A', title: 'Report submitted', date: '2 hours ago' },
+      { dot: '#AEAEB2', title: 'Awaiting BBMP acknowledgement', date: 'Pending' }
+    ]
+  },
+  {
+    emoji: '🚧', severity: 'Critical', status: 'Acknowledged', color: '#E8272A',
+    road: 'Marathahalli Bridge', area: 'Outer Ring Road · East Bengaluru',
+    desc: '20+ potholes in 500m stretch from Marathahalli to Sony World signal. Vehicles swerving dangerously causing daily traffic jams. BBMP has acknowledged.',
+    reporter: 'Priya S.', time: '5 hours ago', upvotes: 489,
+    timeline: [
+      { dot: '#E8272A', title: 'Report submitted', date: '5 hours ago' },
+      { dot: '#F97316', title: 'BBMP Ward Engineer acknowledged', date: '3 hours ago' },
+      { dot: '#AEAEB2', title: 'Repair scheduled', date: 'Pending' }
+    ]
+  },
+  {
+    emoji: '⚠️', severity: 'Moderate', status: 'Open', color: '#F97316',
+    road: 'Whitefield Main Road', area: 'Near ITPL Gate · East Bengaluru',
+    desc: 'Road caved in near ITPL entrance. Water logging makes potholes invisible during rain. IT employees risk vehicles daily. Needs emergency repair order.',
+    reporter: 'Kavitha R.', time: '1 day ago', upvotes: 278,
+    timeline: [
+      { dot: '#F97316', title: 'Report submitted', date: '1 day ago' },
+      { dot: '#AEAEB2', title: 'Awaiting acknowledgement', date: 'Pending' }
+    ]
+  },
+  {
+    emoji: '💥', severity: 'Critical', status: 'Open', color: '#E8272A',
+    road: 'Hebbal Flyover Service Rd', area: 'Near Esteem Mall · North Bengaluru',
+    desc: 'Service road surface patching done in February has already peeled. Several potholes visible, worsening after recent rains. Contractor accountability needed.',
+    reporter: 'Suresh M.', time: '2 days ago', upvotes: 145,
+    timeline: [
+      { dot: '#E8272A', title: 'Report submitted', date: '2 days ago' },
+      { dot: '#AEAEB2', title: 'Awaiting BBMP response', date: 'Pending' }
+    ]
+  },
+  {
+    emoji: '✅', severity: 'Low', status: 'Fixed', color: '#16A34A',
+    road: 'Indiranagar 100ft Road', area: 'Near CMH Road · East Bengaluru',
+    desc: 'Potholes reported 3 weeks ago. BBMP ward team fixed the stretch after 847 upvotes and sustained public attention. Road is now safe.',
+    reporter: 'Anand V.', time: '3 days ago', upvotes: 847,
+    timeline: [
+      { dot: '#E8272A', title: 'Report submitted', date: '3 weeks ago' },
+      { dot: '#F97316', title: 'BBMP acknowledged', date: '2 weeks ago' },
+      { dot: '#16A34A', title: '✓ Road repaired and marked fixed', date: '3 days ago' }
+    ]
+  }
+];
+
+let selectedSev = null;
+
+// ── VIEW SWITCH ──────────────────────
+function switchView(view) {
+  const mapView  = document.getElementById('map-view');
+  const listView = document.getElementById('list-view');
+  const mapBtn   = document.getElementById('map-btn');
+  const listBtn  = document.getElementById('list-btn');
+  if (view === 'map') {
+    mapView.classList.remove('hidden');
+    listView.classList.remove('visible');
+    mapBtn.classList.add('active');
+    listBtn.classList.remove('active');
+  } else {
+    mapView.classList.add('hidden');
+    listView.classList.add('visible');
+    listBtn.classList.add('active');
+    mapBtn.classList.remove('active');
+  }
+}
+
+// ── SOCIAL DROPDOWN ──────────────────
+function toggleSocial() {
+  const m = document.getElementById('social-menu');
+  m.classList.toggle('open');
+  document.addEventListener('click', function closeSocial(e) {
+    if (!e.target.closest('.social-btn') && !e.target.closest('.social-dropdown')) {
+      m.classList.remove('open');
+      document.removeEventListener('click', closeSocial);
+    }
+  });
+}
+
+// ── SHEETS ───────────────────────────
+function openReportSheet() { document.getElementById('report-overlay').classList.add('open'); }
+function openStatsSheet()  { document.getElementById('stats-overlay').classList.add('open'); }
+
+function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+
+function closeOverlay(id, e) {
+  if (e.target === document.getElementById(id)) closeSheet(id);
+}
+
+// ── SEVERITY ─────────────────────────
+function selectSev(level, el) {
+  ['critical','moderate','low'].forEach(l => {
+    document.getElementById('sev-'+l).className = 'sev-option';
+  });
+  el.classList.add('sel-'+level);
+  selectedSev = level;
+}
+
+// ── PHOTOS ───────────────────────────
+function handlePhotos(input) {
+  const container = document.getElementById('photo-previews');
+  container.innerHTML = '';
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.className = 'photo-thumb';
+      container.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── SUBMIT ───────────────────────────
+function submitReport() {
+  const road = document.getElementById('inp-road').value.trim();
+  const area = document.getElementById('inp-area').value;
+  const desc = document.getElementById('inp-desc').value.trim();
+  const consent = document.getElementById('consent').checked;
+
+  if (!road || !area || !desc || !selectedSev) {
+    showToast('⚠️ Please fill all required fields');
+    return;
+  }
+  if (!consent) {
+    showToast('⚠️ Please confirm your report is genuine');
+    return;
+  }
+
+  closeSheet('report-overlay');
+  showToast('✓ Report submitted! Thank you for helping Bengaluru.');
+
+  // Reset
+  document.getElementById('inp-road').value = '';
+  document.getElementById('inp-area').value = '';
+  document.getElementById('inp-desc').value = '';
+  document.getElementById('consent').checked = false;
+  document.getElementById('photo-previews').innerHTML = '';
+  ['critical','moderate','low'].forEach(l => document.getElementById('sev-'+l).className = 'sev-option');
+  selectedSev = null;
+}
+
+// ── UPVOTE ───────────────────────────
+function upvote(btn) {
+  const count = btn.querySelector('.upvote-count');
+  const isUp  = btn.classList.contains('upvoted');
+  count.textContent = isUp
+    ? parseInt(count.textContent) - 1
+    : parseInt(count.textContent) + 1;
+  btn.classList.toggle('upvoted');
+}
+
+// ── SHARE ────────────────────────────
+function shareReport() {
+  showToast('🔗 Link copied to clipboard!');
+}
+
+// ── REPORT DETAIL ────────────────────
+function showReportDetail(i) {
+  const r = reports[i];
+  document.getElementById('detail-title').textContent = r.road;
+
+  const statusColors = {
+    'Open': '#E8272A', 'Acknowledged': '#F97316', 'Fixed': '#16A34A'
+  };
+
+  const timeline = r.timeline.map(t => `
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:${t.dot}"></div>
+      <div class="timeline-content">
+        <div class="tl-title">${t.title}</div>
+        <div class="tl-date">${t.date}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('detail-body').innerHTML = `
+    <div class="report-photo-placeholder" style="height:200px;border-radius:14px;margin-bottom:16px;overflow:hidden">
+      ${r.emoji}
+      <span class="severity-label severity-${r.severity.toLowerCase()}">${r.severity}</span>
+      <span class="status-label status-${r.status.toLowerCase()}">${r.status === 'Fixed' ? 'Fixed ✓' : r.status}</span>
+    </div>
+    <div class="detail-meta">
+      <span class="meta-tag">📍 ${r.area}</span>
+      <span class="meta-tag">🕐 ${r.time}</span>
+      <span class="meta-tag">👤 ${r.reporter}</span>
+    </div>
+    <p style="font-size:14px;color:var(--gray-2);line-height:1.65;margin-bottom:16px">${r.desc}</p>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="action-btn ${r.upvotes > 400 ? 'upvoted' : ''}" onclick="upvote(this)" style="flex:1;justify-content:center">
+        ▲ Upvote &nbsp;<span class="upvote-count">${r.upvotes}</span>
+      </button>
+      <button class="action-btn" onclick="shareReport()" style="flex:1;justify-content:center">Share</button>
+    </div>
+    <div class="timeline">
+      <div style="font-size:11px;font-weight:700;color:var(--gray-3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">Status Timeline</div>
+      ${timeline}
+    </div>
+    <div class="auth-section">
+      <div class="auth-title">📞 Report to Authorities</div>
+      <div class="auth-item"><span class="auth-name">BBMP Helpline</span><span class="auth-val">1533</span></div>
+      <div class="auth-item"><span class="auth-name">CM Helpline</span><span class="auth-val">1902</span></div>
+      <div class="auth-item"><span class="auth-name">Twitter / X</span><span class="auth-val">@BBMP_MAYOR</span></div>
+    </div>
+  `;
+  document.getElementById('detail-overlay').classList.add('open');
+}
+
+// ── AREA DETAIL ──────────────────────
+function showAreaDetail(area, count) {
+  document.getElementById('area-title').textContent = area;
+  document.getElementById('area-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;padding:6px 0 20px;border-bottom:1px solid var(--gray-5);margin-bottom:16px">
+      <div style="font-size:48px;font-weight:800;color:var(--red);line-height:1">${count}</div>
+      <div>
+        <div style="font-size:15px;font-weight:700;color:var(--gray-1)">${area}</div>
+        <div style="font-size:13px;color:var(--gray-3);margin-top:2px">${count} active reports · ${Math.floor(count * 0.12)} acknowledged</div>
+      </div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--gray-3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">Top Complaints</div>
+    ${['Pothole cluster near junction','Road cave-in after rain','Surface patching peeled','No streetlight over damaged road','Drainage overflow damaging road'].slice(0,3).map((c,i) => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-6);">
+        <div style="width:28px;height:28px;background:var(--red-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--red);font-weight:700;flex-shrink:0">${i+1}</div>
+        <div style="font-size:13px;color:var(--gray-1);flex:1">${c}</div>
+        <div style="font-size:12px;color:var(--gray-4)">${Math.floor(count/(i+1.5))} votes</div>
+      </div>
+    `).join('')}
+    <button class="submit-btn" style="margin-top:20px" onclick="closeSheet('area-overlay');openReportSheet()">
+      + Report an Issue in ${area}
+    </button>
+  `;
+  document.getElementById('area-overlay').classList.add('open');
+}
+
+// ── FILTER SHEET (simple) ────────────
+function openFilterSheet(type) {
+  showToast(type === 'severity' ? 'Filter by severity coming soon!' : 'Filter by status coming soon!');
+}
+
+// ── TOAST ────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── MAP ZOOM (cosmetic) ───────────────
+let zoomLevel = 1;
+function zoomIn()  { zoomLevel = Math.min(zoomLevel + 0.15, 1.8); document.querySelector('.map-bg').style.transform = `scale(${zoomLevel})`; }
+function zoomOut() { zoomLevel = Math.max(zoomLevel - 0.15, 0.7); document.querySelector('.map-bg').style.transform = `scale(${zoomLevel})`; }
+
+// Close social menu on outside click (safety net)
+document.addEventListener('click', e => {
+  if (!e.target.closest('.header-right')) {
+    document.getElementById('social-menu').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
